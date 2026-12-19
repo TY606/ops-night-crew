@@ -1,0 +1,7 @@
+node_modules/
+.env
+# Generated target workspace + short validation runs stay local.
+# The official 6-hour run log is committed deliberately before submission.
+runs/*/workspace/
+runs/short-validation*/
+*.tmp

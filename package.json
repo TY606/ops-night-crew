@@ -1,0 +1,27 @@
+{
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  },
+  "description": "Ops Night Crew — overnight ops agent team for the Night Shift hackathon (Tirion builds, Omega runs).",
+  "devDependencies": {
+    "@future-agi/omega": "1.5.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "license": "MIT",
+  "name": "ops-night-crew",
+  "private": true,
+  "scripts": {
+    "check-tools": "node src/cli.mjs check-tools",
+    "report": "node src/cli.mjs report",
+    "resume": "node src/cli.mjs resume",
+    "run:official": "node src/cli.mjs run --official --require-tirion",
+    "run:short": "node src/cli.mjs run --short",
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
