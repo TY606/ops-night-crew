@@ -9,6 +9,12 @@ import { watch } from './watcher.mjs';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Official run must span >= 6 hours. Sleep happens only BETWEEN cycles,
+// so 13 cycles x 30 min = 12 intervals = 6.0 h of waiting plus per-cycle
+// work time. (12 cycles would be only 11 intervals = 5.5 h + work.)
+export const OFFICIAL_CYCLES = 13;
+export const OFFICIAL_INTERVAL_MS = 30 * 60 * 1000;
+
 /**
  * Ops Night Crew state machine.
  * Watcher -> Fixer (one item) -> Verifier (quality gate) -> Reporter.
@@ -20,8 +26,8 @@ export async function runCrew(root, options = {}) {
   const {
     runId = `run-${new Date().toISOString().replace(/[:.]/g, '-')}`,
     mode = 'short-validation',
-    cycles = mode === 'official' ? 12 : 3,
-    intervalMs = mode === 'official' ? 30 * 60 * 1000 : 0,
+    cycles = mode === 'official' ? OFFICIAL_CYCLES : 3,
+    intervalMs = mode === 'official' ? OFFICIAL_INTERVAL_MS : 0,
     maxSteps = Infinity,
     requireTirion = false,
     resume = false,

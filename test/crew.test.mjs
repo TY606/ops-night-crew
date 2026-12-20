@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import { runCrew } from '../src/crew.mjs';
+import { runCrew, OFFICIAL_CYCLES, OFFICIAL_INTERVAL_MS } from '../src/crew.mjs';
 import { seedWorkspace } from '../src/seed.mjs';
 import { loadState } from '../src/state.mjs';
 import { verify } from '../src/verifier.mjs';
@@ -56,4 +56,11 @@ test('pull-the-plug: interrupted run resumes without redoing fixes', async () =>
   assert.equal(new Set(ids).size, ids.length, 'no fix applied twice');
   const saved = await loadState(root, 'plug1');
   assert.equal(saved.status, 'finished');
+});
+
+test('official defaults span at least 6 hours (sleep is between cycles only)', () => {
+  const waitingMs = (OFFICIAL_CYCLES - 1) * OFFICIAL_INTERVAL_MS;
+  assert.ok(waitingMs >= 6 * 60 * 60 * 1000, `waiting ${waitingMs}ms must be >= 6h before work time`);
+  assert.equal(OFFICIAL_CYCLES, 13);
+  assert.equal(OFFICIAL_INTERVAL_MS, 30 * 60 * 1000);
 });

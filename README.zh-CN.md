@@ -36,7 +36,7 @@ node src/cli.mjs resume --run-id demo              # 续跑，不重复修复
 正式无人值守运行（需先装好 Tirion 并配好模型）：
 
 ```bash
-npm run run:official    # 12 轮 × 30 分钟，强制要求 Tirion
+npm run run:official    # 13 轮、间隔 30 分钟（12 次间隔 = 6.0 小时等待 + 工作时间，总时长 ≥6 小时），强制要求 Tirion
 ```
 
 ## 目录

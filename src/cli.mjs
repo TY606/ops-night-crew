@@ -3,13 +3,14 @@ import { execFile } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { runCrew } from './crew.mjs';
+import { runCrew, OFFICIAL_CYCLES, OFFICIAL_INTERVAL_MS } from './crew.mjs';
 import { omegaStatus } from './omega-adapter.mjs';
 import { writeMorningReport } from './reporter.mjs';
 import { loadState } from './state.mjs';
 
 const exec = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+try { process.loadEnvFile(path.join(root, '.env')); } catch { /* .env optional; real env vars take precedence in deployment */ }
 const args = process.argv.slice(2);
 const cmd = args[0] || 'help';
 const flag = (name) => args.includes(name);
@@ -42,8 +43,8 @@ if (cmd === 'check-tools') {
   const state = await runCrew(root, {
     runId: value('--run-id', undefined),
     mode: official ? 'official' : 'short-validation',
-    cycles: Number(value('--cycles', official ? 12 : 3)),
-    intervalMs: Number(value('--interval-ms', official ? 30 * 60 * 1000 : 0)),
+    cycles: Number(value('--cycles', official ? OFFICIAL_CYCLES : 3)),
+    intervalMs: Number(value('--interval-ms', official ? OFFICIAL_INTERVAL_MS : 0)),
     maxSteps: Number(value('--max-steps', Infinity)),
     requireTirion: flag('--require-tirion'),
   });
@@ -55,8 +56,8 @@ if (cmd === 'check-tools') {
   const state = await runCrew(root, {
     runId,
     mode: prev.mode,
-    cycles: Number(value('--cycles', prev.mode === 'official' ? 12 : 3)),
-    intervalMs: Number(value('--interval-ms', prev.mode === 'official' ? 30 * 60 * 1000 : 0)),
+    cycles: Number(value('--cycles', prev.mode === 'official' ? OFFICIAL_CYCLES : 3)),
+    intervalMs: Number(value('--interval-ms', prev.mode === 'official' ? OFFICIAL_INTERVAL_MS : 0)),
     requireTirion: flag('--require-tirion'),
     resume: true,
   });

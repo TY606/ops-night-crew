@@ -38,7 +38,7 @@ node src/cli.mjs resume --run-id demo              # resumes, no duplicate fixes
 Official unattended run (requires Tirion installed and a model configured):
 
 ```bash
-npm run run:official    # 12 cycles x 30 min, --require-tirion
+npm run run:official    # 13 cycles, 30 min apart (12 intervals = 6.0 h waiting + work time, so >= 6 h), --require-tirion
 ```
 
 ## Layout

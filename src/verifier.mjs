@@ -51,7 +51,7 @@ async function sonarGate() {
       name: 'sonarqube-cloud-quality-gate',
       pass: true,
       placeholder: true,
-      detail: 'LOCAL PLACEHOLDER — SonarQube Cloud not configured yet (needs user GitHub authorization); not a real Sonar result',
+      detail: 'LOCAL PLACEHOLDER — SonarQube Cloud project authorized, but SONAR_TOKEN / SONAR_PROJECT_KEY not configured on this host yet; not a real Sonar result',
     };
   }
   const url = `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${encodeURIComponent(projectKey)}`;
