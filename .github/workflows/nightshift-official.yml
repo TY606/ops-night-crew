@@ -5,7 +5,7 @@ on:
     paths: [.github/workflows/nightshift-official.yml, scripts/official-run.sh]
   workflow_dispatch:
 concurrency:
-  group: nightshift-official-run
+  group: nightshift-official-run-v2
   cancel-in-progress: false
 permissions:
   contents: write
