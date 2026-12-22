@@ -37,13 +37,13 @@ TOML
   set +e
 }
 
-heartbeat() {
+start_heartbeat() {
   mkdir -p runs
   ( while true; do
       echo "[host-heartbeat] $(date -u +%FT%TZ) $PART" | tee -a runs/heartbeat.log
       sleep 300
     done ) &
-  echo $!
+  HB=$!
 }
 
 case "$PART" in
@@ -73,7 +73,7 @@ case "$PART" in
   part1)
     install_tools || exit 1
     timeout 300 npm run check-tools || exit 1
-    HB=$(heartbeat)
+    start_heartbeat
     node src/cli.mjs run --official --require-tirion --run-id "$RUN_ID" --max-steps 14
     RC=$?
     kill "$HB" 2>/dev/null || true
@@ -84,7 +84,7 @@ case "$PART" in
   part2)
     install_tools || exit 1
     timeout 300 npm run check-tools || exit 1
-    HB=$(heartbeat)
+    start_heartbeat
     node src/cli.mjs resume --require-tirion --run-id "$RUN_ID" --max-steps 12
     RC=$?
     kill "$HB" 2>/dev/null || true
@@ -95,7 +95,7 @@ case "$PART" in
   part3)
     install_tools || exit 1
     timeout 300 npm run check-tools || exit 1
-    HB=$(heartbeat)
+    start_heartbeat
     node src/cli.mjs resume --require-tirion --run-id "$RUN_ID"
     RC=$?
     kill "$HB" 2>/dev/null || true
