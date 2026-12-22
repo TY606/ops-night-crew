@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ops Night Crew official run driver for GitHub Actions.
+# Ops Night Crew official run driver for GitHub Actions. (fixer guard applied)
 # The official run is 13 cycles x 30-min intervals = 6.0 h of waiting plus
 # per-cycle work, which exceeds the 6-hour GitHub-hosted job cap, so it runs
 # as three sequential jobs sharing one runId via the crew's checkpoint/resume.
