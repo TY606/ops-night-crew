@@ -55,7 +55,10 @@ case "$PART" in
     mkdir -p /tmp/smoke && cd /tmp/smoke && git init -q . 2>/dev/null || true
     timeout 300 tirion --prompt "Reply with exactly: OK" || exit 1
     cd "$GITHUB_WORKSPACE" || cd -
-    # Diagnostic: short-validation crew run (local fallback, NOT official)
+    # Diagnostic 1: verifier alone on a seeded workspace, hard-capped.
+    timeout 90 node --input-type=module -e "import {seedWorkspace} from './src/seed.mjs'; import {verify} from './src/verifier.mjs'; const ws=await seedWorkspace('/tmp/diag','d1'); console.log('seeded',ws); const g=await verify(ws); console.log('gate pass=',g.pass, JSON.stringify(g.checks.map(c=>c.name+':'+c.pass)));"
+    echo "verifier-diag rc=$?"
+    # Diagnostic 2: short-validation crew run (local fallback, NOT official)
     # exercises watcher/fixer/verifier/reporter on this host with a hard cap.
     timeout 180 node src/cli.mjs run --short --run-id preflight-short-check
     RC=$?
