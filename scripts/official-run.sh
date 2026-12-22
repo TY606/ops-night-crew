@@ -60,9 +60,13 @@ case "$PART" in
     echo "verifier-diag rc=$?"
     # Diagnostic 2: short-validation crew run (local fallback, NOT official)
     # exercises watcher/fixer/verifier/reporter on this host with a hard cap.
-    timeout 180 node src/cli.mjs run --short --run-id preflight-short-check
+    timeout 60 node --input-type=module -e "import {runCrew} from './src/crew.mjs'; const st=await runCrew('/tmp/diag2',{runId:'c1',mode:'short-validation',cycles:1}); console.log('crew-diag status=',st.status,'fixed=',st.fixed.map(f=>f.id).join(','));"
+    echo "crew-diag rc=$?"
+    timeout 120 node src/cli.mjs run --short --run-id preflight-short-check
     RC=$?
     echo "preflight short-check rc=$RC"
+    echo "--- short-check run.log ---"; cat runs/preflight-short-check/run.log 2>/dev/null || echo "(no run.log)"
+    echo "--- short-check state.json ---"; cat runs/preflight-short-check/state.json 2>/dev/null || echo "(no state.json)"
     [ "$RC" -eq 0 ] || exit 1
     timeout 300 npm run check-tools || exit 1
     ;;
