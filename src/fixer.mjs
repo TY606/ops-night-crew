@@ -13,7 +13,7 @@ const exec = promisify(execFile);
  * offline preparation/validation and always labelled as NOT Tirion in logs.
  */
 export async function fixItem(workspace, item, { tirionBin = process.env.TIRION_BIN || 'tirion', requireTirion = false } = {}) {
-  const tirionAvailable = await isExecutable(tirionBin);
+  const tirionAvailable = requireTirion && (await isExecutable(tirionBin));
   if (tirionAvailable) {
     const prompt = `Fix this issue in the current workspace, keep tests green, do not add secrets: ${item.id} — ${item.detail}`;
     await exec(tirionBin, ['--prompt', prompt], { cwd: workspace, timeout: 10 * 60 * 1000 });
