@@ -33,7 +33,7 @@ if (cmd === 'check-tools') {
     await toolVersion('node'),
     await toolVersion('npm'),
     await toolVersion('ollama'),
-    await toolVersion('tirion'),
+    await toolVersion(process.env.TIRION_BIN || 'tirion'),
     await toolVersion(path.join(root, 'node_modules', '.bin', 'omega')),
   ];
   const omega = await omegaStatus();
@@ -58,6 +58,7 @@ if (cmd === 'check-tools') {
     mode: prev.mode,
     cycles: Number(value('--cycles', prev.mode === 'official' ? OFFICIAL_CYCLES : 3)),
     intervalMs: Number(value('--interval-ms', prev.mode === 'official' ? OFFICIAL_INTERVAL_MS : 0)),
+    maxSteps: Number(value('--max-steps', Infinity)),
     requireTirion: flag('--require-tirion'),
     resume: true,
   });
