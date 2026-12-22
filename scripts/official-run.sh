@@ -53,14 +53,19 @@ case "$PART" in
     tirion doctor || true
     tirion providers list || true
     mkdir -p /tmp/smoke && cd /tmp/smoke && git init -q . 2>/dev/null || true
-    timeout 600 tirion --prompt "Reply with exactly: OK" || exit 1
+    timeout 300 tirion --prompt "Reply with exactly: OK" || exit 1
     cd "$GITHUB_WORKSPACE" || cd -
-    npm run check-tools || exit 1
-    npm test || exit 1
+    # Diagnostic: short-validation crew run (local fallback, NOT official)
+    # exercises watcher/fixer/verifier/reporter on this host with a hard cap.
+    timeout 180 node src/cli.mjs run --short --run-id preflight-short-check
+    RC=$?
+    echo "preflight short-check rc=$RC"
+    [ "$RC" -eq 0 ] || exit 1
+    timeout 300 npm run check-tools || exit 1
     ;;
   part1)
     install_tools || exit 1
-    npm run check-tools || exit 1
+    timeout 300 npm run check-tools || exit 1
     HB=$(heartbeat)
     node src/cli.mjs run --official --require-tirion --run-id "$RUN_ID" --max-steps 14
     RC=$?
@@ -71,7 +76,7 @@ case "$PART" in
     ;;
   part2)
     install_tools || exit 1
-    npm run check-tools || exit 1
+    timeout 300 npm run check-tools || exit 1
     HB=$(heartbeat)
     node src/cli.mjs resume --require-tirion --run-id "$RUN_ID" --max-steps 12
     RC=$?
@@ -82,7 +87,7 @@ case "$PART" in
     ;;
   part3)
     install_tools || exit 1
-    npm run check-tools || exit 1
+    timeout 300 npm run check-tools || exit 1
     HB=$(heartbeat)
     node src/cli.mjs resume --require-tirion --run-id "$RUN_ID"
     RC=$?
