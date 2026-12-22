@@ -17,7 +17,7 @@ export async function verify(workspace) {
   let testsPass = false;
   let testOutput = '';
   try {
-    const { stdout, stderr } = await exec('node', ['--test', 'test/*.test.mjs'], { cwd: workspace, timeout: 120000 });
+    const { stdout, stderr } = await exec('node', ['--test', '--test-force-exit', 'test/*.test.mjs'], { cwd: workspace, timeout: 60000, killSignal: 'SIGKILL' });
     testsPass = true;
     testOutput = (stdout + stderr).slice(-2000);
   } catch (err) {
@@ -55,7 +55,7 @@ async function sonarGate() {
     };
   }
   const url = `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${encodeURIComponent(projectKey)}`;
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(15000) });
   if (!res.ok) return { name: 'sonarqube-cloud-quality-gate', pass: false, detail: `Sonar API HTTP ${res.status}` };
   const body = await res.json();
   const status = body?.projectStatus?.status;
